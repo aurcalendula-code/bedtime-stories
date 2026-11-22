@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Serif+SC:wght@400;500;600&display=swap');
+:root{--ink:#51463e;--muted:#88796e;--cream:#fbf6ef;--rose:#c58d7c;--line:#eadfd3;--green:#78836d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Serif SC",serif}
+button{font:inherit;cursor:pointer}.hidden{display:none!important}
+.home{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#d9c9b9,#f4e7d9 48%,#c9b9a9)}
+/* Replace assets/hero.jpg with your own photo. The soft gradient remains as a fallback. */
+.home:before{content:"";position:absolute;inset:0;background:url("assets/hero.jpg") center/cover no-repeat;opacity:.78}
+.home-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(39,31,27,.55),rgba(39,31,27,.12)),linear-gradient(0deg,rgba(39,31,27,.25),transparent 60%)}
+.home-content{position:relative;text-align:center;color:#fff;padding:48px 24px;max-width:760px;text-shadow:0 2px 18px #40342d66}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.22em;color:var(--rose);margin:0 0 12px}.home .eyebrow{color:#f7e6d7}
+h1{font:clamp(48px,9vw,88px)/.98 "DM Serif Display",Georgia,serif;font-weight:400;margin:0 0 24px}h1 em{font-weight:400}
+.subtitle{font-size:15px;letter-spacing:.08em;margin:12px 0 30px}
+.enter-button{border:1px solid #fff9;background:#fff;color:#665449;padding:15px 26px;border-radius:999px;box-shadow:0 8px 24px #30231f2b;transition:.2s}
+.enter-button:hover,.small-button:hover{transform:translateY(-2px);box-shadow:0 10px 25px #30231f22}
+.tiny-note{font-size:12px;letter-spacing:.12em;margin-top:24px;color:#fff4e9}
+.library{max-width:1100px;margin:auto;padding:28px 26px 40px}.library-header{text-align:center;padding:34px 0 25px;position:relative}
+.text-button{position:absolute;left:0;top:34px;border:0;background:none;color:var(--muted);font-size:13px}
+.library h2{font:42px "DM Serif Display",Georgia,serif;font-weight:400;margin:0}.library-header .subtitle{color:var(--muted);margin:10px 0}
+.special-wrap{margin:15px 0 42px}.special-card{display:flex;gap:22px;align-items:center;padding:25px 30px;border:1px solid #e9d9c9;border-radius:18px;background:linear-gradient(110deg,#f3e4d7,#fcf7f0);box-shadow:0 8px 30px #7d62520d}
+.special-icon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:#fff9ed;color:#b27d66;font-size:26px}
+.special-card h3{font:25px "DM Serif Display",Georgia,serif;margin:0 0 6px}.special-card p:not(.eyebrow){font-size:13px;color:var(--muted);margin:0 0 12px}
+.small-button{border:0;border-radius:999px;background:#887766;color:white;padding:9px 17px;font-size:12px;transition:.2s}
+.section-heading{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}
+.section-heading h3{font:30px "DM Serif Display",Georgia,serif;margin:0}.count{font-size:12px;color:var(--muted)}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.story-card{background:#fffdfa;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 20px #6e55440a;cursor:pointer;transition:.2s}
+.story-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #6e55441a}
+.story-cover{height:155px;background:linear-gradient(135deg,#e7d8c9,#f4e9dd);display:grid;place-items:center;color:#a88973;font-size:34px;overflow:hidden}
+.story-cover img{width:100%;height:100%;object-fit:cover}.story-info{padding:15px 16px 17px}.story-info h4{font-size:16px;font-weight:500;margin:0 0 8px}.story-info p{font-size:12px;line-height:1.8;color:var(--muted);margin:0;min-height:42px}.duration{display:block;margin-top:12px;font:11px Arial,sans-serif;color:#a08f81}
+.empty-hint{text-align:center;padding:35px 10px;color:#a18f81;font-size:13px}footer{text-align:center;color:#b3a397;font:11px Arial,sans-serif;letter-spacing:.1em;margin-top:55px}
+.player-dialog{border:0;border-radius:20px;padding:34px 28px 30px;width:min(420px,calc(100% - 30px));text-align:center;background:#fffaf4;color:var(--ink);box-shadow:0 20px 80px #35261e44}
+.player-dialog::backdrop{background:#2b211dcc;backdrop-filter:blur(4px)}.close-button{position:absolute;right:16px;top:10px;border:0;background:none;font-size:27px;color:#9a897c}
+.player-cover{height:150px;border-radius:13px;background:linear-gradient(135deg,#ead9c8,#f7eee4);display:grid;place-items:center;font-size:40px;color:#b28c73;margin-bottom:22px;overflow:hidden}
+.player-cover img{width:100%;height:100%;object-fit:cover}.player-dialog h2{font:30px "DM Serif Display",Georgia,serif;margin:0 0 8px}.player-description{font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:20px}.player-dialog audio{width:100%}
+@media(max-width:600px){.library{padding:20px 17px 32px}.library-header{padding-top:65px}.text-button{top:15px}.library h2{font-size:34px}.special-card{padding:20px;gap:14px}.special-icon{width:46px;height:46px;flex-basis:46px}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-cover{height:125px}.story-info{padding:12px}.story-info h4{font-size:14px}.story-info p{font-size:11px}}
