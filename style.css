@@ -4,7 +4,7 @@
 button{font:inherit;cursor:pointer}.hidden{display:none!important}
 .home{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#d9c9b9,#f4e7d9 48%,#c9b9a9)}
 /* Replace assets/hero.jpg with your own photo. The soft gradient remains as a fallback. */
-.home:before{content:"";position:absolute;inset:0;background:url("assets/hero.jpg") center/cover no-repeat;opacity:.78}
+.home:before{content:"";position:absolute;inset:0;background:url("hero.jpg") center/cover no-repeat;opacity:.78}
 .home-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(39,31,27,.55),rgba(39,31,27,.12)),linear-gradient(0deg,rgba(39,31,27,.25),transparent 60%)}
 .home-content{position:relative;text-align:center;color:#fff;padding:48px 24px;max-width:760px;text-shadow:0 2px 18px #40342d66}
 .eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.22em;color:var(--rose);margin:0 0 12px}.home .eyebrow{color:#f7e6d7}
