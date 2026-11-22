@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Keeper · Admin</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body class="admin-body">
+<main class="admin-shell">
+  <a class="back-link" href="./">← 返回故事网站</a>
+  <header class="admin-heading"><p class="eyebrow">PRIVATE STORY KEEPER</p><h1>故事管理室</h1><p>只有你可以进入这里，慢慢把故事放进我们的小世界。</p></header>
+  <section id="loginPanel" class="admin-panel">
+    <h2>管理员登录</h2><form id="loginForm" class="stack">
+      <label>邮箱<input type="email" id="email" autocomplete="username" required></label>
+      <label>密码<input type="password" id="password" autocomplete="current-password" required></label>
+      <button class="primary-button">登录</button><p id="loginMessage" class="form-message"></p>
+    </form>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="admin-top"><div><h2>你的故事</h2><p>上传后，访客页面会自动显示已发布的故事。</p></div><button id="logoutBtn" class="quiet-button">退出登录</button></div>
+    <section class="admin-panel">
+      <h3 id="formTitle">添加一个新故事</h3>
+      <form id="storyForm" class="stack">
+        <input type="hidden" id="storyId">
+        <label>故事标题<input id="storyName" maxlength="100" required placeholder="例如：月亮邮差"></label>
+        <label>一句话简介<textarea id="storyDescription" rows="2" maxlength="300" placeholder="今天想讲一个关于勇气的故事。"></textarea></label>
+        <label>时长（可选）<input id="storyDuration" placeholder="例如：6 min"></label>
+        <div class="two-col"><label>故事封面图片<input id="storyCover" type="file" accept="image/*"></label>
+        <label>故事音频（MP3）<input id="storyAudio" type="file" accept="audio/mpeg,audio/mp3,audio/*"></label></div>
+        <label class="check-label"><input id="storyPublished" type="checkbox" checked> 发布到故事页面</label>
+        <div class="button-row"><button class="primary-button" id="saveStoryBtn">保存故事</button><button type="button" class="quiet-button hidden" id="cancelEditBtn">取消编辑</button></div>
+        <p id="storyMessage" class="form-message"></p>
+      </form>
+    </section>
+    <section class="admin-panel">
+      <h3>已保存的故事</h3><div id="adminStories" class="admin-story-list"></div>
+    </section>
+    <section class="admin-panel">
+      <h3>生日祝福</h3><p class="muted">与日常故事分开保存。你可以先不上传，等生日临近再放进去。</p>
+      <label>生日祝福音频<input id="birthdayFile" type="file" accept="audio/*"></label>
+      <button id="saveBirthdayBtn" class="primary-button">上传／替换生日音频</button><p id="birthdayMessage" class="form-message"></p>
+    </section>
+  </section>
+  <p class="admin-foot">Private space · Bedtime Stories for You</p>
+</main>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>

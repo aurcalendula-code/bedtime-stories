@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7eee2">
-  <title>Bedtime Stories for You</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7eee2"><title>Bedtime Stories for You</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <main id="home" class="home">
@@ -18,47 +17,36 @@
       <p class="tiny-note">每一个夜晚，都有一个小小的故事。</p>
     </section>
   </main>
-
   <main id="library" class="library hidden">
     <header class="library-header">
       <button class="text-button" id="backHome">← 回到首页</button>
-      <div>
-        <p class="eyebrow">OUR LITTLE STORYBOOK</p>
-        <h2>今晚想听哪个故事？</h2>
-        <p class="subtitle">挑一个舒服的姿势，剩下的交给我。</p>
-      </div>
+      <div><p class="eyebrow">OUR LITTLE STORYBOOK</p><h2>今晚想听哪个故事？</h2>
+      <p class="subtitle">挑一个舒服的姿势，剩下的交给我。</p></div>
     </header>
     <section class="special-wrap">
-      <article class="special-card" id="birthdayCard">
-        <div class="special-icon">✦</div>
-        <div>
-          <p class="eyebrow">A VERY SPECIAL MESSAGE</p>
-          <h3>给你的生日惊喜</h3>
+      <article class="special-card">
+        <div class="special-icon">✦</div><div>
+          <p class="eyebrow">A VERY SPECIAL MESSAGE</p><h3>给你的生日惊喜</h3>
           <p>有一段特别的话，想留到特别的日子送给你。</p>
           <button class="small-button" id="birthdayPlay">打开这份惊喜</button>
         </div>
       </article>
     </section>
     <section class="story-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">STORIES FOR SLOW NIGHTS</p><h3>故事收藏</h3></div>
-        <span id="storyCount" class="count">0 个故事</span>
-      </div>
+      <div class="section-heading"><div><p class="eyebrow">STORIES FOR SLOW NIGHTS</p><h3>故事收藏</h3></div>
+      <span id="storyCount" class="count">0 个故事</span></div>
       <div id="storyGrid" class="story-grid"></div>
       <p id="emptyHint" class="empty-hint">故事还在慢慢收集。等我把第一个故事放进来吧 ✧</p>
+      <p id="loadError" class="error hidden"></p>
     </section>
     <footer>Made with love, one story at a time ♡</footer>
   </main>
-
   <dialog id="playerDialog" class="player-dialog">
     <button class="close-button" id="closePlayer" aria-label="关闭">×</button>
     <div class="player-cover" id="playerCover">✧</div>
-    <p class="eyebrow">TONIGHT'S STORY</p>
-    <h2 id="playerTitle">故事标题</h2>
-    <p id="playerDescription" class="player-description"></p>
-    <audio id="audioPlayer" controls></audio>
+    <p class="eyebrow">TONIGHT'S STORY</p><h2 id="playerTitle">故事标题</h2>
+    <p id="playerDescription" class="player-description"></p><audio id="audioPlayer" controls></audio>
+    <p id="audioError" class="error hidden"></p>
   </dialog>
-
-  <script src="app.js"></script>
-</body>
-</html>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
