@@ -7,6 +7,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+  <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false">♫ 背景音乐：关</button>
+  <audio id="backgroundMusic" src="background-music.mp3" loop preload="none"></audio>
   <main id="home" class="home">
     <div class="home-shade"></div>
     <section class="home-content">
@@ -32,13 +34,20 @@
         </div>
       </article>
     </section>
-    <section class="story-section">
-      <div class="section-heading"><div><p class="eyebrow">STORIES FOR SLOW NIGHTS</p><h3>故事收藏</h3></div>
+    <section class="story-section" id="collectionsSection">
+      <div class="section-heading"><div><p class="eyebrow">A SHELF OF LITTLE WORLDS</p><h3>故事合集</h3></div>
+      <span id="collectionCount" class="count">0 个合集</span></div>
+      <div id="collectionGrid" class="collection-grid"></div>
+      <p id="emptyHint" class="empty-hint">故事还在慢慢收集。等我把第一个故事放进来吧 ✧</p>
+    </section>
+    <section class="story-section hidden" id="collectionDetail">
+      <button class="text-button detail-back" id="backCollections">← 返回所有合集</button>
+      <div class="section-heading detail-heading"><div><p class="eyebrow">A LITTLE STORY COLLECTION</p><h3 id="selectedCollectionTitle">合集名称</h3><p id="selectedCollectionDescription" class="collection-description"></p></div>
       <span id="storyCount" class="count">0 个故事</span></div>
       <div id="storyGrid" class="story-grid"></div>
-      <p id="emptyHint" class="empty-hint">故事还在慢慢收集。等我把第一个故事放进来吧 ✧</p>
-      <p id="loadError" class="error hidden"></p>
+      <p id="emptyCollectionHint" class="empty-hint hidden">这个合集中还没有故事。</p>
     </section>
+    <p id="loadError" class="error hidden"></p>
     <footer>Made with love, one story at a time ♡</footer>
   </main>
   <dialog id="playerDialog" class="player-dialog">
