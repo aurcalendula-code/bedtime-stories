@@ -55,6 +55,25 @@
     <div class="player-cover" id="playerCover">✧</div>
     <p class="eyebrow">TONIGHT'S STORY</p><h2 id="playerTitle">故事标题</h2>
     <p id="playerDescription" class="player-description"></p><audio id="audioPlayer" controls></audio>
+    <section class="sleep-timer" aria-label="睡眠定时器">
+      <div class="timer-heading"><strong>☾ 睡眠定时器</strong><span id="timerStatus" aria-live="polite">未设置</span></div>
+      <div class="timer-presets">
+        <button type="button" class="timer-preset" data-minutes="10">10 分钟</button>
+        <button type="button" class="timer-preset" data-minutes="20">20 分钟</button>
+        <button type="button" class="timer-preset" data-minutes="30">30 分钟</button>
+        <button type="button" class="timer-preset" data-minutes="45">45 分钟</button>
+      </div>
+      <form id="customTimerForm" class="custom-timer">
+        <label for="customTimerMinutes">自定义</label>
+        <input id="customTimerMinutes" type="number" min="1" max="180" step="1" placeholder="分钟（1–180）" inputmode="numeric">
+        <button type="submit" class="timer-set">开始计时</button>
+      </form>
+      <div class="timer-active-row">
+        <strong id="timerCountdown" aria-live="polite">--:--</strong>
+        <button type="button" id="cancelTimer" class="timer-cancel" disabled>取消定时</button>
+      </div>
+      <p class="timer-note">时间结束后，故事和背景音乐都会停止。</p>
+    </section>
     <p id="audioError" class="error hidden"></p>
   </dialog>
   <script src="config.js"></script><script src="app.js"></script>

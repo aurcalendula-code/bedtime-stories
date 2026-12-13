@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   let stories = [], collections = [], playbackQueue = [], currentStoryIndex = -1;
   let isStoryPlaying = false, musicWanted = false;
+  let sleepTimerEnd = 0, sleepTimerInterval = null;
   const show = (el, yes=true) => el.classList.toggle("hidden", !yes);
   const bgMusic = $("backgroundMusic"), storyPlayer = $("audioPlayer"), musicToggle = $("musicToggle");
 
@@ -103,6 +104,7 @@
     catch(e) { isStoryPlaying = false; updateMusicButton(); $("audioError").textContent = "音频暂时无法播放，请稍后再试。"; show($("audioError")); $("playerDialog").showModal(); }
   }
   storyPlayer.addEventListener("ended", async () => {
+    if (sleepTimerEnd && Date.now() >= sleepTimerEnd) { stopForSleepTimer(); return; }
     if (currentStoryIndex >= 0 && currentStoryIndex < playbackQueue.length - 1) await playStory(playbackQueue[currentStoryIndex + 1]);
     else { isStoryPlaying = false; currentStoryIndex = -1; updateMusicButton(); }
   });
@@ -114,7 +116,56 @@
     try { const url = await signedUrl("birthday-message.mp3", "birthday-audio"); storyPlayer.src = url; $("playerDialog").showModal(); await storyPlayer.play(); }
     catch(e) { isStoryPlaying = false; updateMusicButton(); $("audioError").textContent = "这份惊喜还没有准备好，等生日那天再来听吧。"; show($("audioError")); $("playerDialog").showModal(); }
   });
-  function closePlayer() { storyPlayer.pause(); storyPlayer.removeAttribute("src"); storyPlayer.load(); isStoryPlaying = false; currentStoryIndex = -1; $("playerDialog").close(); updateMusicButton(); }
+  function renderSleepTimer() {
+    const active = sleepTimerEnd > 0;
+    $("timerStatus").textContent = active ? "正在倒计时" : "未设置";
+    $("cancelTimer").disabled = !active;
+    if (!active) { $("timerCountdown").textContent = "--:--"; return; }
+    const remaining = Math.max(0, Math.ceil((sleepTimerEnd - Date.now()) / 1000));
+    const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const seconds = String(remaining % 60).padStart(2, "0");
+    $("timerCountdown").textContent = `${minutes}:${seconds}`;
+  }
+  function clearSleepTimer() {
+    sleepTimerEnd = 0;
+    if (sleepTimerInterval) clearInterval(sleepTimerInterval);
+    sleepTimerInterval = null;
+    renderSleepTimer();
+  }
+  function stopForSleepTimer() {
+    clearSleepTimer();
+    storyPlayer.pause();
+    bgMusic.pause(); musicWanted = false;
+    currentStoryIndex = -1; playbackQueue = []; isStoryPlaying = false;
+    updateMusicButton();
+    $("timerStatus").textContent = "已结束，晚安 ♡";
+  }
+  function startSleepTimer(minutes) {
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 180) {
+      alert("请输入 1 到 180 之间的整数分钟。"); return;
+    }
+    sleepTimerEnd = Date.now() + minutes * 60 * 1000;
+    if (sleepTimerInterval) clearInterval(sleepTimerInterval);
+    renderSleepTimer();
+    sleepTimerInterval = setInterval(() => {
+      if (Date.now() >= sleepTimerEnd) stopForSleepTimer();
+      else renderSleepTimer();
+    }, 1000);
+  }
+  document.querySelectorAll(".timer-preset").forEach(button => {
+    button.addEventListener("click", () => startSleepTimer(Number(button.dataset.minutes)));
+  });
+  $("customTimerForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const value = Number($("customTimerMinutes").value);
+    if (!Number.isInteger(value) || value < 1 || value > 180) {
+      alert("请输入 1 到 180 之间的整数分钟。"); return;
+    }
+    startSleepTimer(value);
+    $("customTimerMinutes").value = "";
+  });
+  $("cancelTimer").addEventListener("click", clearSleepTimer);
+  function closePlayer() { storyPlayer.pause(); storyPlayer.removeAttribute("src"); storyPlayer.load(); isStoryPlaying = false; currentStoryIndex = -1; clearSleepTimer(); $("playerDialog").close(); updateMusicButton(); }
   $("closePlayer").addEventListener("click", closePlayer);
   $("playerDialog").addEventListener("click", e => { if (e.target === $("playerDialog")) closePlayer(); });
 })();
